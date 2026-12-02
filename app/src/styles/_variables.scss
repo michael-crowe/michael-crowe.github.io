@@ -1,0 +1,14 @@
+$background-base:rgb(11 13 15);
+$background-light: rgb(49 58 69); 
+$border: rgb(62 175 193);
+$pill_text: rgb(201 233 238);
+$main_text: rgb(215 220 224);
+
+
+$background_gradient:
+    linear-gradient(
+        to bottom right,
+        $background-base 30%,
+        $background-light 50%, 
+        $background-base 70%
+    );

@@ -1,7 +1,78 @@
+@use '../styles/variables' as vars;
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: vars.$background-base;
+  background-image: vars.$background_gradient;
+}
+
 .app {
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1440px; // caps horizontal spread on ultrawide monitors
+  margin-inline: auto;
+  padding: 1rem 1.5rem;
+}
+
+.app-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.35rem 0.5rem 0.35rem 1.25rem;
+  border: 1px solid vars.$border;
+  border-radius: 999px;
+
+  &__brand {
+    color: vars.$main_text;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  &__pill {
+    display: inline-flex;
     align-items: center;
-    margin-top: 30%;
-    color: silver;
+    gap: 0.85rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+
+    &--title {
+      color: vars.$main_text;
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    &--social {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding-left: 0.75rem;
+      border-left: 1px solid vars.$border;
+
+      a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: vars.$main_text;
+        font-size: 1rem;
+        text-decoration: none;
+      }
+    }
+  }
+}
+
+.app__body {
+  width: 100%;
+  color: vars.$main_text;
+  text-align: center;
+  padding-top: 2rem;
 }
