@@ -1,9 +1,10 @@
 <div class="app">
+
   <header class="app-header">
     <div class="app-header__brand">MicroLabs</div>
 
     <div class="app-header__pill">
-      <div class="app-header__pill--title">TITLE</div>
+      <div class="app-header__pill--title">{{ modules()[activeIndex()].title }}</div>
 
       <div class="app-header__pill--social">
         <a
@@ -25,12 +26,88 @@
         >
           <fa-icon [icon]="faLinkedin" />
         </a>
+
+        <a 
+        href="https://tryhackme.com/p/mcrowe"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="TryHackMe"
+        title="TryHackMe"
+        >
+          <img src="../assets/tryhackme.svg" alt="">
+        </a>
+
       </div>
     </div>
   </header>
 
-  <main class="app__body">
-    <h2>Home of MicroLabs</h2>
-    <h3>Site Under Construction!</h3>
+  <main class="app-body">
+
+    <div class="carousel-stage">
+
+      <div class="carousel-track">
+      
+        @for (mod of modules(); track mod.id; let i = $index) {
+          @let offset = i - activeIndex();
+
+          <article class="module-card"
+            [class.is-center]="offset === 0"
+            [class.is-prev]="offset === - 1"
+            [class.is-next]="offset === 1"
+            [class.is-far]="offset < -1 || offset > 1"
+            [style.--offset]="offset"
+            (click)="currentModule(i)"
+          >
+
+            <div class="module-card__image">{{mod.img}}</div>
+
+            <div class="module-card__header">
+              <div class="module-card__header--title">{{mod.title}}</div>
+              <div class="module-card__header--icon"> <fa-icon [icon]="mod.icon" /> </div>
+            </div>
+
+            <div class="module-card__description">{{mod.description}}</div>
+            
+            <div class="module-card__tech">
+                @for (tech of mod.tech; track tech;) {
+                  <div class="module-card__tech--pill">{{tech}}</div>
+                }
+            </div>
+
+            
+          </article>
+        }
+      </div>  
+    </div>
+
+    <div class="app-navigation">
+
+      <div class="app-navigation__buttons">
+        <fa-icon class="app-navigation__buttons--prev" (click)="prevModule()" [icon]="faCircleLeft" />
+      </div>
+
+      <div class="app-navigation__indicator" role="tablist" aria-label="Module slides">
+        @for (mod of modules(); track mod.id; let i = $index) {
+          <button
+            type="button"
+            class="app-navigation__dot"
+            [class.is-active]="i === activeIndex()"
+            [attr.aria-label]="'Go to ' + mod.title"
+            [attr.aria-selected]="i === activeIndex()"
+            (click)="currentModule(i)"
+          ></button>
+        }
+      </div>
+      <div class="app-navigation__buttons">
+        <fa-icon class="app-navigation__buttons--next" (click)="nextModule()" [icon]="faCircleRight" />
+      </div>
+
+    </div>
+
+    <div class="site__message">
+      <div class="site__message--text"> Site Status: In Progress </div>
+    </div>
+
   </main>
+
 </div>

@@ -27,8 +27,7 @@
   width: 100%;
   min-height: 3.25rem;
   padding: 0.35rem 0.65rem 0.35rem 1.1rem;
-  border: 1px solid vars.$border;
-  border-radius: 999px;
+
 
   &__brand {
     color: vars.$main_text;
@@ -39,14 +38,19 @@
     flex-shrink: 0;
   }
 
+
   &__pill {
     display: inline-flex;
     align-items: center;
     gap: 0.85rem;
-    padding: 0.3rem 0.75rem;
+    padding: 0.5rem 0.75rem;
     min-width: 0;
     max-width: 100%;
     border-radius: 999px;
+    border: 1px solid vars.$border;
+    box-shadow: 1px 1px 6px vars.$border, 
+                -1px -1px 6px  vars.$border;
+  
 
     &--title {
       color: vars.$main_text;
@@ -73,13 +77,201 @@
         font-size: 0.95rem;
         text-decoration: none;
       }
+
+      img {
+        width: 1em;
+        height: 1em;
+        display: block;
+        color: vars.$main_text;
+
+      }
     }
   }
 }
 
-.app__body {
-  width: 100%;
-  color: vars.$main_text;
-  text-align: center;
-  padding-top: 2rem;
+.app-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh;
+    width: 100%;
+    color: vars.$main_text;
+}
+
+.carousel-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+    overflow: hidden;
+    padding: 2rem 0;
+}
+
+.carousel-track {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 16rem;
+}
+
+.module-card {
+  position: absolute;
+  width: min(20rem, 78vw);
+  padding: 1.45rem;
+  border: 1px solid vars.$border;
+  border-radius: 16px;
+  background-color: rgba(vars.$background-base, 0.6);
+  cursor: pointer;
+  transform: translateX(calc(var(--offset) * 112%)) scale(0.84);
+  opacity: 0.95;
+  z-index: 1;
+  transition:
+    transform 300ms ease,
+    opacity 300ms ease,
+    filter 300ms ease;
+
+  &.is-prev,
+  &.is-next {
+    opacity: 0.6;
+    z-index: 2;
+  }
+
+  &.is-center {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+    z-index: 3;
+    box-shadow:
+      5px 5px 8px vars.$border,
+      -5px -5px 8px vars.$border,
+      inset 5px 5px 10px vars.$border,
+      inset -5px -5px 10px vars.$border;
+  }
+
+  &.is-far {
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &__image {
+
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+
+    &--title {
+        color: vars.$main_text;
+        font-size: 1.25rem;
+    }
+
+    &--icon {
+        border: 1px solid vars.$border;
+        border-radius: 6px;
+        padding: 5px;
+    }
+  }
+
+  &__description {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    color: vars.$desc_text;
+  }
+
+  &__tech {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-content: center;
+    gap: 0.75rem;
+    padding: 1.25rem;
+
+    &--pill {
+        border: 1px solid vars.$tech_pill;
+        border-radius: 14px;
+        padding: 5px;
+    }
+  }
+}
+
+
+.app-navigation {
+  display: flex;
+  flex-direction: row;
+  width: 25%;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  justify-content: center;
+  min-height: 2.5rem;
+
+  &__indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.35rem;
+
+  }
+
+  &__dot {
+    width: 0.48rem;
+    height: 0.48rem;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background-color: rgba(vars.$main_text, 0.3);
+    cursor: pointer;
+    transition:
+      width 250ms ease,
+      background-color 250ms ease,
+      opacity 250ms ease;
+
+    &:hover {
+      background-color: rgba(vars.$main_text, 0.6);
+    }
+
+    &.is-active {
+      width: 1.25rem;
+      background-color: vars.$main_text;
+    }
+  }
+
+  &__buttons{
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: 0.5rem; 
+
+   &--next, &--prev{
+    font-size: 1.5rem;
+    
+    &:hover{
+        color: vars.$tech_pill;
+        cursor: pointer;
+    }
+   }
+  }
+
+}
+
+.site__message{
+    display: flex;
+    padding: 1rem;
+
+    &--text{
+        color: vars.$desc_text;
+        font-size: 1.5rem;
+    }
 }
